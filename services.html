@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — StackTechHub</title>
+  <meta name="description" content="Explore StackTechHub's full range of services: web hosting, cloud, domains, IT solutions, email hosting, and security." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .page-hero {
+      padding: 6rem 2rem 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-hero-inner { max-width: var(--max); margin: 0 auto; }
+    .page-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.25rem;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--accent-2); }
+    .page-hero p {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* SERVICES LISTING */
+    .services-section { padding: 5rem 2rem; }
+    .services-inner { max-width: var(--max); margin: 0 auto; }
+
+    .service-block {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .service-block:first-child { padding-top: 0; }
+    .service-meta { position: sticky; top: calc(var(--nav-h) + 2rem); }
+    .service-num {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    .service-meta h2 {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .service-meta p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .service-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(217,124,74,0.1);
+      border: 1px solid rgba(217,124,74,0.2);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .service-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .service-card {
+      background: var(--bg-2);
+      padding: 1.75rem;
+      transition: background 0.2s;
+    }
+    .service-card:hover { background: var(--bg-3); }
+    .sc-icon {
+      font-size: 18px;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .service-card h3 {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    .service-card p {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .service-card ul {
+      list-style: none;
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .service-card ul li {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      padding-left: 1rem;
+      position: relative;
+    }
+    .service-card ul li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+    }
+
+    /* PRICING OVERVIEW */
+    .pricing-section {
+      padding: 5rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-2);
+    }
+    .pricing-inner { max-width: var(--max); margin: 0 auto; }
+    .pricing-header { text-align: center; margin-bottom: 3.5rem; }
+    .pricing-header h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .pricing-header h2 em { font-style: italic; color: var(--accent-2); }
+    .pricing-header p { font-size: 0.9375rem; color: var(--text-muted); }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .plan-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .plan-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+    .plan-card.featured {
+      border-color: rgba(217,124,74,0.4);
+      background: rgba(217,124,74,0.04);
+    }
+    .plan-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .plan-name {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+    .plan-desc { font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+    }
+    .plan-price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+    .plan-divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+    .plan-features li {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      display: flex; align-items: baseline; gap: 0.5rem;
+    }
+    .plan-features li::before { content: '✓'; color: var(--accent); font-size: 0.75rem; flex-shrink: 0; }
+    .plan-cta {
+      margin-top: 2rem;
+      display: block;
+      text-align: center;
+      padding: 0.65rem 1.5rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .plan-cta:hover { border-color: var(--border-hover); color: var(--text); }
+    .plan-card.featured .plan-cta {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .plan-card.featured .plan-cta:hover { background: #c06838; }
+
+    @media (max-width: 900px) {
+      .service-block { grid-template-columns: 1fr; gap: 2rem; }
+      .service-meta { position: static; }
+      .plans-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .service-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Stack<span>Tech</span>Hub</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="https://stacktechhub.com" target="_blank" rel="noopener" class="nav-cta">Get Started →</a>
+  </div>
+</nav>
+
+<main class="page">
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="section-label fade-up">What we offer</div>
+      <h1 class="fade-up delay-1">Services built for <em>real businesses</em></h1>
+      <p class="fade-up delay-2">From your first domain to enterprise cloud infrastructure — we've got the full stack covered.</p>
+    </div>
+  </section>
+
+  <section class="services-section">
+    <div class="services-inner">
+
+      <!-- WEB HOSTING -->
+      <div class="service-block fade-up">
+        <div class="service-meta">
+          <div class="service-num">01</div>
+          <h2>Web Hosting</h2>
+          <p>Reliable, fast, and secure hosting for websites of all sizes — backed by enterprise hardware.</p>
+          <span class="service-badge">Most Popular</span>
+        </div>
+        <div class="service-cards">
+          <div class="service-card">
+            <span class="sc-icon">🏠</span>
+            <h3>Shared Hosting</h3>
+            <p>Perfect for blogs, portfolios, and small business sites.</p>
+            <ul>
+              <li>Free SSL certificate</li>
+              <li>One-click WordPress</li>
+              <li>Daily backups</li>
+            </ul>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">⚡</span>
+            <h3>VPS Hosting</h3>
+            <p>Full root access with dedicated resources and high performance.</p>
+            <ul>
+              <li>SSD NVMe storage</li>
+              <li>Scalable RAM & CPU</li>
+              <li>Choice of OS</li>
+            </ul>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">🖥️</span>
+            <h3>Dedicated Servers</h3>
+            <p>Maximum power for high-traffic applications and data-heavy workloads.</p>
+            <ul>
+              <li>Bare metal performance</li>
+              <li>Custom configurations</li>
+              <li>IPMI access</li>
+            </ul>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">🔧</span>
+            <h3>Managed Hosting</h3>
+            <p>We handle all the technical management so you can focus on your product.</p>
+            <ul>
+              <li>Server monitoring</li>
+              <li>Security patching</li>
+              <li>24/7 support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLOUD -->
+      <div class="service-block fade-up">
+        <div class="service-meta">
+          <div class="service-num">02</div>
+          <h2>Cloud Services</h2>
+          <p>Modern cloud infrastructure that scales with your business, on demand.</p>
+        </div>
+        <div class="service-cards">
+          <div class="service-card">
+            <span class="sc-icon">☁️</span>
+            <h3>Cloud Compute</h3>
+            <p>Deploy virtual machines in seconds. Auto-scale to handle any traffic spike.</p>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">💾</span>
+            <h3>Object Storage</h3>
+            <p>S3-compatible storage for files, media, and backups at scale.</p>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">🗄️</span>
+            <h3>Managed Databases</h3>
+            <p>MySQL, PostgreSQL, and Redis — fully managed, always up to date.</p>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">🌍</span>
+            <h3>CDN</h3>
+            <p>Serve your content from edge locations worldwide for ultra-low latency.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOMAINS & SSL -->
+      <div class="service-block fade-up">
+        <div class="service-meta">
+          <div class="service-num">03</div>
+          <h2>Domains & SSL</h2>
+          <p>Register the perfect domain and secure it from day one with SSL.</p>
+        </div>
+        <div class="service-cards">
+          <div class="service-card">
+            <span class="sc-icon">🌐</span>
+            <h3>Domain Registration</h3>
+            <p>Search and register from 500+ TLDs including .in, .com, .io, .co and more.</p>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">🔒</span>
+            <h3>SSL Certificates</h3>
+            <p>Free DV SSL on all plans, and premium EV/OV certs for enterprise trust.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- IT SOLUTIONS -->
+      <div class="service-block fade-up">
+        <div class="service-meta">
+          <div class="service-num">04</div>
+          <h2>IT Solutions</h2>
+          <p>Your technology partner from planning to deployment and beyond.</p>
+        </div>
+        <div class="service-cards">
+          <div class="service-card">
+            <span class="sc-icon">📋</span>
+            <h3>IT Consulting</h3>
+            <p>Technology audits, roadmaps, and architecture planning for growing businesses.</p>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">🛡️</span>
+            <h3>Cybersecurity</h3>
+            <p>Vulnerability assessments, firewall configuration, and incident response.</p>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">📧</span>
+            <h3>Business Email</h3>
+            <p>Professional email with your own domain, robust spam filtering, and 50 GB+ mailboxes.</p>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">🔄</span>
+            <h3>Migration Services</h3>
+            <p>Seamless migration from any provider — zero downtime guaranteed.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-section">
+    <div class="pricing-inner">
+      <div class="pricing-header fade-up">
+        <div class="section-label">Pricing</div>
+        <h2>Simple, <em>transparent</em> plans</h2>
+        <p>No hidden fees. Upgrade or downgrade anytime. All plans include free SSL and 24/7 support.</p>
+      </div>
+      <div class="plans-grid">
+        <div class="plan-card fade-up delay-1">
+          <div class="plan-tag">Starter</div>
+          <div class="plan-name">Basic</div>
+          <div class="plan-desc">For individuals and small projects</div>
+          <div class="plan-price">₹199 <span>/ month</span></div>
+          <hr class="plan-divider" />
+          <ul class="plan-features">
+            <li>1 Website</li>
+            <li>10 GB SSD Storage</li>
+            <li>Free SSL Certificate</li>
+            <li>5 Email Accounts</li>
+            <li>99.9% Uptime SLA</li>
+          </ul>
+          <a href="https://stacktechhub.com" target="_blank" rel="noopener" class="plan-cta">Get Basic →</a>
+        </div>
+        <div class="plan-card featured fade-up delay-2">
+          <div class="plan-tag">Most Popular</div>
+          <div class="plan-name">Business</div>
+          <div class="plan-desc">For growing businesses and agencies</div>
+          <div class="plan-price">₹599 <span>/ month</span></div>
+          <hr class="plan-divider" />
+          <ul class="plan-features">
+            <li>Unlimited Websites</li>
+            <li>100 GB SSD Storage</li>
+            <li>Free SSL + Wildcard</li>
+            <li>Unlimited Email Accounts</li>
+            <li>Daily Backups</li>
+            <li>Priority Support</li>
+          </ul>
+          <a href="https://stacktechhub.com" target="_blank" rel="noopener" class="plan-cta">Get Business →</a>
+        </div>
+        <div class="plan-card fade-up delay-3">
+          <div class="plan-tag">Enterprise</div>
+          <div class="plan-name">Cloud</div>
+          <div class="plan-desc">For high-traffic apps and enterprises</div>
+          <div class="plan-price">Custom</div>
+          <hr class="plan-divider" />
+          <ul class="plan-features">
+            <li>Dedicated Cloud Resources</li>
+            <li>Custom Storage & Bandwidth</li>
+            <li>Advanced Security Suite</li>
+            <li>Dedicated Account Manager</li>
+            <li>SLA with Penalties</li>
+            <li>Custom Onboarding</li>
+          </ul>
+          <a href="contact.html" class="plan-cta">Contact Sales →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-logo">Stack<span>Tech</span>Hub</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://stacktechhub.com" target="_blank" rel="noopener">Portal →</a>
+    </div>
+    <p class="footer-copy">© 2025 StackTechHub. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
